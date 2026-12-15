@@ -9,7 +9,9 @@
  * that hangs is caught by the library's own timeout.
  *
  * HS and DR: raw GPIO interrupt handlers on rising edges. One-shot timer:
- * an alarm from the SDK's default alarm pool. Time: the 1 MHz system timer.
+ * an alarm from the SDK's default alarm pool. Milliseconds: the application's
+ * 1 ms systick if it gives one (cfg->tick), else the 1 MHz system timer; the
+ * fast counter is always the system timer.
  */
 
 #include "wifi_port.h"
@@ -32,6 +34,9 @@ static volatile uint8_t timer_armed;
 /* --- Time, concurrency, identity ---------------------------------------- */
 
 uint32_t wifi_port_millis(void) {
+    if (cfg && cfg->tick) {
+        return *cfg->tick;
+    }
     return (uint32_t) (time_us_64() / 1000);
 }
 

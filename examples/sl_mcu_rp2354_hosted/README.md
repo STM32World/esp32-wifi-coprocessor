@@ -89,7 +89,10 @@ rpfun README).
 ## Measured (2026-12-10, `wifi_bench.py --quick`)
 
 Measured with the first version of this example, which had its own copy of the protocol code (since
-moved into the shared library unchanged apart from the port layer). Not re-measured since.
+moved into the shared library unchanged apart from the port layer).
+Re-tested on 2026-12-16 on the shared library (ESP32-C3, quick bench, two runs): all transfers OK, 0 SPI
+errors, RP2354 → PC 1 MB 0.9-1.2 Mbit/s, PC → RP2354 1 MB 3.0-4.4 Mbit/s, ping 6-7 ms median (a noisy
+day on the air).
 
 | | RP2354 | F407 (docs/benchmark.md) |
 | :--- | ---: | ---: |

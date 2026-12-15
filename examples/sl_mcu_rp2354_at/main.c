@@ -37,6 +37,9 @@
 #define LED_DELAY 500     // 500 ms
 #define STATUS_DELAY 30000 // status line every 30 s
 
+// Volatile variable to mimic STM32's uwTick
+volatile uint32_t systick = 0;
+
 // The SPI link to the ESP (see main.h for the pins)
 static const wifi_port_rp2350_cfg_t esp_link = {
     .spi = ESP_SPI,
@@ -51,10 +54,8 @@ static const wifi_port_rp2350_cfg_t esp_link = {
     .pin_dr = -1,  // ESP-AT has no data ready line
     .pin_en = PIN_ESP_EN,
     .name = "rp2354", // DHCP hostname rp2354-<id>
+    .tick = &systick, // the library's milliseconds
 };
-
-// Volatile variable to mimic STM32's uwTick
-volatile uint32_t systick = 0;
 
 /**
  * @brief Callback for the repeating timer.
@@ -111,10 +112,13 @@ int main(void) {
     // Start the 1 ms tick
     universal_tick_init();
 
+    // The platform port first: the library asks it for the hostname prefix
+    // and unique ID during its own init. Sets up the pins and the SPI only.
+    wifi_port_rp2350_init(&esp_link);
+
     // Wi-Fi first (it registers the AT callbacks), then the transport, whose
     // init resets the ESP through EN. Credentials: wifi_secrets.h.
     wifi_at_init(WIFI_SSID, WIFI_PASSWORD, HTTP_SERVER_PORT, &http_server_handler);
-    wifi_port_rp2350_init(&esp_link);
     at_spi_init();
 
     // The superloop. Nothing here blocks for long: every module keeps its own

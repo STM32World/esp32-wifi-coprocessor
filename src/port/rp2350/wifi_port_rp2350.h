@@ -36,6 +36,9 @@ typedef struct {
     int8_t pin_dr;      // data ready from the ESP (ESP-Hosted), -1 if not used
     int8_t pin_en;      // the ESP's EN, open drain (the ESP board pulls it up)
     const char *name;   // DHCP hostname prefix, e.g. "rp2354"
+    volatile uint32_t *tick;    // the application's 1 ms tick (a repeating SDK timer
+                                // counting systick, like uwTick on the STM32), read by
+                                // wifi_port_millis(); NULL: use the 1 MHz system timer
 } wifi_port_rp2350_cfg_t;
 
 // Call once, before the library's init. Sets up the pins and the SPI (CS

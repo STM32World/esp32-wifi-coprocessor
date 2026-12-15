@@ -85,8 +85,8 @@ RP2354 (`sl_mcu_rp2354_hosted`, `sl_mcu_rp2354_at`), tested on 2026-12-10 with t
 prebuilt images: both join, get an address by DHCP (hostname `rp2354-xxxxxx`), answer ping, serve the
 status page and sync NIST time, with ping and throughput in line with the F407. That test was with
 the first version, which had its own copy of the protocol code; since then they use the shared
-library in `src/` through the RP2350 port and have only been built, not run again. The S3 hasn't
-been tried with the RP2354.
+library in `src/` through the RP2350 port; re-tested on 2026-12-16 with the C3 (both examples, quick
+bench: all transfers OK, 0 SPI errors). The S3 hasn't been tried with the RP2354.
 
 Known issue: the YD-ESP32-C3 only runs Wi-Fi with a USB cable on one of its ports. Powered from 3.3 V
 on the backplane alone, it boots and completes the host handshake, but its brownout supervisor resets
@@ -727,11 +727,16 @@ static const wifi_port_rp2350_cfg_t esp_link = {
     .pin_sck = 42, .pin_mosi = 43, .pin_miso = 40, .pin_cs = 27,
     .pin_hs = 10, .pin_dr = 11, .pin_en = 45,                 // ESP-AT: .pin_dr = -1
     .name = "rp2354",
+    .tick = &systick,                                         // the 1 ms tick, as uwTick on the STM32
 };
 
-wifi_port_rp2350_init(&esp_link);
+wifi_port_rp2350_init(&esp_link);                             // first: the library's init asks it for the hostname
+...                                                           // esp_rpc_init, wifi_sta_init, ... (ESP-AT: wifi_at_init)
 esp_host_init();                                              // ESP-AT: at_spi_init()
 ```
+
+`systick` is the examples' 1 ms counter (an SDK repeating timer, as in rpfun); the library uses it
+for all its timeouts.
 
 The PL022 gets 9.4 MHz from the requested 10 MHz (150 MHz / 16). The port runs SCK, MOSI and CS with
 slow slew and 4 mA drive, which is what the RP2354 was tested with. The DMA, GPIO and alarm
