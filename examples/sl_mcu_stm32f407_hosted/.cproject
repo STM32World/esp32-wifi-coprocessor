@@ -80,7 +80,7 @@
 					</folderInfo>
 					<sourceEntries>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
-						<entry excluding="esp_at" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="esplib"/>
+						<entry excluding="esp_at|port/rp2350" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="esplib"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
 						<entry excluding="api|apps|netif/ppp|netif/bridgeif.c|netif/bridgeif_fdb.c|netif/lowpan6.c|netif/lowpan6_ble.c|netif/lowpan6_common.c|netif/slipif.c|netif/zepif.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="lwip"/>
 					</sourceEntries>
@@ -163,7 +163,7 @@
 					</folderInfo>
 					<sourceEntries>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
-						<entry excluding="esp_at" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="esplib"/>
+						<entry excluding="esp_at|port/rp2350" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="esplib"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
 						<entry excluding="api|apps|netif/ppp|netif/bridgeif.c|netif/bridgeif_fdb.c|netif/lowpan6.c|netif/lowpan6_ble.c|netif/lowpan6_common.c|netif/slipif.c|netif/zepif.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="lwip"/>
 					</sourceEntries>

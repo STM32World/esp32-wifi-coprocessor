@@ -3,9 +3,9 @@
  *
  * The benchmark runs over the HTTP server (ESP-AT allows only one TCP
  * server, so both examples use port 80 for it):
- *   GET  /bench/tx?n=N   reply with N bytes of bench_pattern() (STM32 -> PC)
+ *   GET  /bench/tx?n=N   reply with N bytes of bench_pattern() (host -> PC)
  *   POST /bench/rx?n=N   read an N byte body, check it against the pattern,
- *                        reply "rx <bytes> <ms> <bad>" (PC -> STM32)
+ *                        reply "rx <bytes> <ms> <bad>" (PC -> host)
  *   GET  /bench/stats    plain text key=value lines: boot timing, SPI clock
  *                        and the transport's counters
  * bench/wifi_bench.py on the PC drives it.

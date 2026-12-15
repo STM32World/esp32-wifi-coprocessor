@@ -7,7 +7,9 @@
  * (port/<platform>/wifi_port_<platform>.c) and adds its own init function,
  * which the application calls before the library's init.
  *
- * Ports: stm32 (STM32 HAL: SPI with DMA, EXTI, one timer, the DWT counter).
+ * Ports: stm32  (STM32 HAL: SPI with DMA, EXTI, one timer, the DWT counter),
+ *        rp2350 (Pico SDK: PL022 SPI with two DMA channels, GPIO edge
+ *                interrupts, SDK alarms, the 1 MHz timer).
  *
  * The link to the ESP is an SPI master with four GPIOs:
  *   CS  (out)  chip select, driven by the library through wifi_port_cs()

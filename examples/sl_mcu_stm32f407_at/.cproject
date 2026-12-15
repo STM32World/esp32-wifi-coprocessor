@@ -78,7 +78,7 @@
 						</toolChain>
 					</folderInfo>
 					<sourceEntries>
-						<entry excluding="esp_hosted" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="esplib"/>
+						<entry excluding="esp_hosted|port/rp2350" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="esplib"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
 					</sourceEntries>
@@ -159,7 +159,7 @@
 						</toolChain>
 					</folderInfo>
 					<sourceEntries>
-						<entry excluding="esp_hosted" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="esplib"/>
+						<entry excluding="esp_hosted|port/rp2350" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="esplib"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
 					</sourceEntries>
