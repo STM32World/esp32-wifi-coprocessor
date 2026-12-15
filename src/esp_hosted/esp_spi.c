@@ -401,10 +401,14 @@ void esp_spi_poll(void) {
         cp_ready = 1;
     }
 
-    // A transfer that never completed: abort it and carry on.
-    if (xfer_active && now - xfer_tick > XFER_TIMEOUT_MS) {
+    // A transfer that never completed: abort it and carry on. xfer_tick is
+    // written by the interrupt side, possibly after `now` was read, so
+    // compare signed (a tick just ahead of `now` is not hours old) and check
+    // again with interrupts off before aborting (a fresh transfer may have
+    // started in between).
+    if (xfer_active && (int32_t) (now - xfer_tick) > XFER_TIMEOUT_MS) {
         uint32_t irq = wifi_port_irq_save();
-        if (xfer_active) {
+        if (xfer_active && (int32_t) (wifi_port_millis() - xfer_tick) > XFER_TIMEOUT_MS) {
             wifi_port_spi_abort();
             cs_high();
             ++stats.spi_errors;

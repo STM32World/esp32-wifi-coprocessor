@@ -327,10 +327,14 @@ void at_spi_reset_esp(void) {
 void at_spi_poll(void) {
     uint32_t now = wifi_port_millis();
 
-    // A transfer that never completed: abort it and carry on.
-    if (xstate != XS_IDLE && now - xfer_tick > XFER_TIMEOUT_MS) {
+    // A transfer that never completed: abort it and carry on. xfer_tick and
+    // last_xfer_tick are written by the interrupt side, possibly after `now`
+    // was read, so compare signed (a tick just ahead of `now` is not hours
+    // old) and check again with interrupts off before aborting (a fresh
+    // transfer may have started in between).
+    if (xstate != XS_IDLE && (int32_t) (now - xfer_tick) > XFER_TIMEOUT_MS) {
         uint32_t irq = wifi_port_irq_save();
-        if (xstate != XS_IDLE) {
+        if (xstate != XS_IDLE && (int32_t) (wifi_port_millis() - xfer_tick) > XFER_TIMEOUT_MS) {
             wifi_port_spi_abort();
             cs_high();
             stats.spi_errors++;
@@ -340,7 +344,7 @@ void at_spi_poll(void) {
     }
 
     // Missed edge safety net: HS has been high for a while with nothing done.
-    if (xstate == XS_IDLE && !hs_edge && hs_active() && now - last_xfer_tick > HS_STUCK_MS) {
+    if (xstate == XS_IDLE && !hs_edge && hs_active() && (int32_t) (now - last_xfer_tick) > HS_STUCK_MS) {
         hs_edge = 1;
     }
 
