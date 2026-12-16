@@ -56,7 +56,7 @@ Create `wifi_secrets.h` here (git-ignored):
 Open the folder in VS Code with the Raspberry Pi Pico extension, or from the command line:
 
 ```bash
-export PICO_SDK_PATH=~/.pico-sdk/sdk/2.3.1 PICO_TOOLCHAIN_PATH=~/.pico-sdk/toolchain/14_2_Rel1
+export PICO_SDK_PATH=~/.pico-sdk/sdk/2.3.1 PICO_TOOLCHAIN_PATH=~/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0
 cmake -B build -G Ninja -DCMAKE_MAKE_PROGRAM=$HOME/.pico-sdk/ninja/v1.12.1/ninja . && cmake --build build
 ```
 
@@ -65,24 +65,30 @@ with external 16 MB flash, same pins), build with `-DPICO_BOARD=sl_mcu_rp2350`, 
 Both board headers are in `boards/include/`. The board also sets the name on the console and status page
 and the DHCP hostname prefix (`rp2354-` or `rp2350-`).
 
+It builds for the RP2350's Hazard3 RISC-V cores (`PICO_PLATFORM rp2350-riscv`, toolchain
+`RISCV_PICO_2_3_1_0`). For the Arm Cortex-M33 cores, set `PICO_PLATFORM rp2350` and an Arm toolchain such
+as `14_2_Rel1` in `CMakeLists.txt` (see the rpfun README); both were tested.
+
+Flash as in rpfun: a rescue reset first (it halts the Arm core 0 in the bootrom, whatever architecture the
+image in flash is for), then program through the Arm side; the bootrom starts the RISC-V cores for a
+RISC-V image by itself. The VS Code Flash task does the same.
+
 ```bash
 OCD=~/.pico-sdk/openocd/0.12.0+dev
-$OCD/openocd -s $OCD/scripts -f interface/cmsis-dap.cfg -c "adapter speed 1000" -f target/rp2350.cfg -c "program build/main.elf verify reset exit"
+$OCD/openocd -s $OCD/scripts -f interface/cmsis-dap.cfg -f target/rp2350-rescue.cfg -c "adapter speed 1000; reset halt; exit"
+$OCD/openocd -s $OCD/scripts -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 1000; program build/main.elf verify reset exit"
 ```
 
 The C3 must run `firmware/esp32c3_esp_at.bin`. Halt the RP2354 first (its EN reset would cut the ESP
 flash short):
 
 ```bash
-$OCD/openocd -s $OCD/scripts -f interface/cmsis-dap.cfg -c "adapter speed 1000" -f target/rp2350.cfg -c "init; halt; exit"
+$OCD/openocd -s $OCD/scripts -f interface/cmsis-dap.cfg -f target/rp2350-rescue.cfg -c "adapter speed 1000; reset halt; exit"
 ```
 
 ```bash
 esptool --chip esp32c3 -p /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_<MAC>-if00 -b 921600 write_flash 0x0 ../../firmware/esp32c3_esp_at.bin
 ```
-
-If the RP2354 runs a RISC-V image, use `target/rp2350-rescue.cfg` with `reset halt` first (see the
-rpfun README).
 
 ## Measured (2026-12-10, `wifi_bench.py --quick`)
 

@@ -16,7 +16,7 @@ else()
     set(USERHOME $ENV{HOME})
 endif()
 set(sdkVersion 2.3.1)
-set(toolchainVersion 14_2_Rel1)
+set(toolchainVersion RISCV_PICO_2_3_1_0)
 set(picotoolVersion 2.3.1)
 set(picoVscode ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
 if (EXISTS ${picoVscode})
@@ -24,7 +24,7 @@ if (EXISTS ${picoVscode})
 endif()
 # ====================================================================================
 
-set(PICO_PLATFORM rp2350)
+set(PICO_PLATFORM rp2350-riscv)   # Hazard3 RISC-V cores (rp2350 for the Arm Cortex-M33)
 
 # custom board headers
 set(PICO_BOARD_HEADER_DIRS "${CMAKE_SOURCE_DIR}/boards/include" CACHE STRING "Extra board header dirs")
@@ -51,7 +51,7 @@ add_executable(main
 )
 
 get_filename_component(TOOLCHAIN_BIN_DIR ${CMAKE_C_COMPILER} DIRECTORY)
-find_program(CMAKE_SIZE_UTIL arm-none-eabi-size HINTS ${TOOLCHAIN_BIN_DIR})
+find_program(CMAKE_SIZE_UTIL NAMES riscv32-pico-elf-size arm-none-eabi-size HINTS ${TOOLCHAIN_BIN_DIR})
 
 add_custom_command(TARGET main POST_BUILD
     COMMAND ${CMAKE_SIZE_UTIL} $<TARGET_FILE:main>

@@ -346,7 +346,7 @@ firmware have to match: ESP-Hosted on the C3 with `sl_mcu_stm32f407_hosted`, ESP
    ```
 
 On the RP2354 the steps are the same with its own OpenOCD commands: halt it with
-`openocd -f interface/cmsis-dap.cfg -c "adapter speed 1000" -f target/rp2350.cfg -c "init; halt; exit"`
+`openocd -f interface/cmsis-dap.cfg -f target/rp2350-rescue.cfg -c "adapter speed 1000; reset halt; exit"`
 and flash with `-c "program examples/sl_mcu_rp2354_at/build/main.elf verify reset exit"` (or `_hosted`).
 
 Tested on 2026-11-19: ESP-Hosted to ESP-AT and back, with and without an erase. Each time the
@@ -695,7 +695,8 @@ The time on the page is to the second (the daytime format has no fractions).
 ## RP2354 host
 
 `examples/sl_mcu_rp2354_hosted` (ESP-Hosted) and `examples/sl_mcu_rp2354_at` (ESP-AT) are Pico SDK
-2.3.1 projects (Arm, CMake) for the Streamline MCU RP2354 blade, laid out like the rpfun examples:
+2.3.1 projects (CMake, built for the Hazard3 RISC-V cores) for the Streamline MCU RP2354 blade (or the
+RP2350 blade, see below), laid out like the rpfun examples:
 board header in `boards/include/sl_mcu_rp2354.h`, a 1 ms `systick` from an SDK repeating timer, the
 console on UART0 (GPIO0/1) at 921600 baud. Each README has the details and the measurements.
 
@@ -717,8 +718,18 @@ Two boards are supported, with the same pins: `sl_mcu_rp2354` (Streamline MCU RP
 
 With the Pico VS Code extension installed (`~/.pico-sdk`), its `pico-vscode.cmake` picks the SDK,
 toolchain and picotool; otherwise set `PICO_SDK_PATH` and `PICO_TOOLCHAIN_PATH` and put cmake and
-ninja on the `PATH`. Flash `build/main.elf` with OpenOCD (CMSIS-DAP probe, `target/rp2350.cfg`, 1 MHz)
-or `build/main.uf2` over BOOTSEL.
+ninja on the `PATH` (the RISC-V toolchain is `RISCV_PICO_2_3_1_0`; for the Arm cores set
+`PICO_PLATFORM rp2350` and an Arm toolchain in `CMakeLists.txt`, see the rpfun README).
+
+Flash `build/main.elf` with OpenOCD and a CMSIS-DAP probe (a hybridlink after `hybridlink set-type dap`),
+the rpfun way: a rescue reset first, then program through the Arm side whatever the image's architecture
+(the bootrom switches to the RISC-V cores by itself). Or copy `build/main.uf2` over BOOTSEL.
+
+```bash
+OCD=~/.pico-sdk/openocd/0.12.0+dev
+$OCD/openocd -s $OCD/scripts -f interface/cmsis-dap.cfg -f target/rp2350-rescue.cfg -c "adapter speed 1000; reset halt; exit"
+$OCD/openocd -s $OCD/scripts -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 1000; program build/main.elf verify reset exit"
+```
 
 ### Code
 
