@@ -711,6 +711,10 @@ project folder.
 cd examples/sl_mcu_rp2354_hosted && cmake -S . -B build -G Ninja && cmake --build build
 ```
 
+Two boards are supported, with the same pins: `sl_mcu_rp2354` (Streamline MCU RP2354, the default) and
+`sl_mcu_rp2350` (Streamline MCU RP2350: RP2350B with external 16 MB flash). Pick the second with
+`-DPICO_BOARD=sl_mcu_rp2350` (into a build folder of its own, e.g. `build_rp2350`).
+
 With the Pico VS Code extension installed (`~/.pico-sdk`), its `pico-vscode.cmake` picks the SDK,
 toolchain and picotool; otherwise set `PICO_SDK_PATH` and `PICO_TOOLCHAIN_PATH` and put cmake and
 ninja on the `PATH`. Flash `build/main.elf` with OpenOCD (CMSIS-DAP probe, `target/rp2350.cfg`, 1 MHz)

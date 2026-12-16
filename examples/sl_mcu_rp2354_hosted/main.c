@@ -57,7 +57,7 @@ static const wifi_port_rp2350_cfg_t esp_link = {
     .pin_hs = PIN_ESP_HS,
     .pin_dr = PIN_ESP_DR,
     .pin_en = PIN_ESP_EN,
-    .name = "rp2354", // DHCP hostname rp2354-<id>
+    .name = BOARD_ID, // DHCP hostname rp2354-<id> (rp2350-<id> on the RP2350 blade)
     .tick = &systick, // the library's milliseconds
 };
 
@@ -111,7 +111,7 @@ int main(void) {
     // Give UART a moment to stabilize
     sleep_ms(50);
 
-    printf("\n\n\nStarting Wi-Fi (ESP-Hosted) on RP2354 at %lu MHz\n", frequency_count_khz(CLOCKS_FC0_SRC_VALUE_CLK_SYS) / 1000);
+    printf("\n\n\nStarting Wi-Fi (ESP-Hosted) on " BOARD_NAME " at %lu MHz\n", frequency_count_khz(CLOCKS_FC0_SRC_VALUE_CLK_SYS) / 1000);
 
     // Start the 1 ms tick
     universal_tick_init();

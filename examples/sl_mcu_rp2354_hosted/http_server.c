@@ -127,7 +127,7 @@ static void build_status_page(void) {
     add_row("Uptime", "%lu d %02lu:%02lu:%02lu", up / 86400, up / 3600 % 24, up / 60 % 60, up % 60);
     add_row("Wi-Fi", "%s, %d dBm", wifi_sta_get_ssid(), wifi_sta_get_rssi());
     add_row("IP", "%lu.%lu.%lu.%lu", ip & 0xff, (ip >> 8) & 0xff, (ip >> 16) & 0xff, ip >> 24);
-    add_row("Host", "RP2354 (no RTOS, lwIP), %s running ESP-Hosted over SPI", chip_name(chip, sizeof(chip)));
+    add_row("Host", BOARD_NAME " (no RTOS, lwIP), %s running ESP-Hosted over SPI", chip_name(chip, sizeof(chip)));
     add_row("SPI", "%lu transactions, %lu frames in, %lu frames out",
             spi->transactions, spi->rx_frames, spi->tx_frames);
     add_row("SPI errors", "checksum %lu, header %lu, spi %lu",

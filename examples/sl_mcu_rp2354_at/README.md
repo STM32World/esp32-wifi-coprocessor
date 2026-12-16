@@ -60,6 +60,11 @@ export PICO_SDK_PATH=~/.pico-sdk/sdk/2.3.1 PICO_TOOLCHAIN_PATH=~/.pico-sdk/toolc
 cmake -B build -G Ninja -DCMAKE_MAKE_PROGRAM=$HOME/.pico-sdk/ninja/v1.12.1/ninja . && cmake --build build
 ```
 
+The default board is `sl_mcu_rp2354` (Streamline MCU RP2354). For the Streamline MCU RP2350 blade (RP2350B
+with external 16 MB flash, same pins), build with `-DPICO_BOARD=sl_mcu_rp2350`, e.g. into `build_rp2350`.
+Both board headers are in `boards/include/`. The board also sets the name on the console and status page
+and the DHCP hostname prefix (`rp2354-` or `rp2350-`).
+
 ```bash
 OCD=~/.pico-sdk/openocd/0.12.0+dev
 $OCD/openocd -s $OCD/scripts -f interface/cmsis-dap.cfg -c "adapter speed 1000" -f target/rp2350.cfg -c "program build/main.elf verify reset exit"

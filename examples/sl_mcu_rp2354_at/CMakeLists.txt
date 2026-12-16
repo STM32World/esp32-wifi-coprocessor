@@ -29,6 +29,8 @@ set(PICO_PLATFORM rp2350)
 # custom board headers
 set(PICO_BOARD_HEADER_DIRS "${CMAKE_SOURCE_DIR}/boards/include" CACHE STRING "Extra board header dirs")
 
+# sl_mcu_rp2354 (Streamline MCU RP2354) or sl_mcu_rp2350 (Streamline MCU RP2350):
+#   cmake -B build -DPICO_BOARD=sl_mcu_rp2350
 set(PICO_BOARD sl_mcu_rp2354 CACHE STRING "Board type")
 
 # Pull in Raspberry Pi Pico SDK (must be before project)

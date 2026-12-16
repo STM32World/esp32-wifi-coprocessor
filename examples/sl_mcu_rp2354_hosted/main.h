@@ -26,6 +26,16 @@
 
 #include "pico/stdlib.h"
 
+// The board (PICO_BOARD, see CMakeLists.txt): its name for the console, the
+// status page and the DHCP hostname prefix. Both blades use the same pins.
+#if defined(SL_MCU_RP2350)
+#define BOARD_NAME "RP2350"   // Streamline MCU RP2350 (RP2350B, external flash)
+#define BOARD_ID "rp2350"
+#else
+#define BOARD_NAME "RP2354"   // Streamline MCU RP2354 (RP2354B, flash in package)
+#define BOARD_ID "rp2354"
+#endif
+
 #define ESP_SPI spi1
 #define ESP_SPI_BAUD (10 * 1000 * 1000) // SPI mode 3 (ESP-Hosted full duplex)
 
