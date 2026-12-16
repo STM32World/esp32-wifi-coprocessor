@@ -72,7 +72,6 @@ examples/*/Release/
 
 # Pico SDK (CMake) build output
 examples/*/build/
-examples/*/build_*/
 
 # Local Wi-Fi credentials
 wifi_secrets.h

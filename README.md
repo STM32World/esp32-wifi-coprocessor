@@ -11,6 +11,8 @@ network, serve a status page on port 80 and keep UTC time from NIST's daytime se
 | `sl_mcu_stm32f407_at`        | STM32F407 (STM32CubeIDE)  | [ESP-AT](https://github.com/espressif/esp-at) (SPI half duplex) | ESP          | ~29 KB     |
 | `sl_mcu_rp2354_hosted`       | RP2354 (Pico SDK, CMake)  | ESP-Hosted (SPI full duplex)                                  | host (lwIP)    | ~136 KB    |
 | `sl_mcu_rp2354_at`           | RP2354 (Pico SDK, CMake)  | ESP-AT (SPI half duplex)                                      | ESP            | ~88 KB     |
+| `sl_mcu_rp2350_hosted`       | RP2350 (Pico SDK, CMake)  | ESP-Hosted (SPI full duplex)                                  | host (lwIP)    | ~136 KB    |
+| `sl_mcu_rp2350_at`           | RP2350 (Pico SDK, CMake)  | ESP-AT (SPI half duplex)                                      | ESP            | ~88 KB     |
 
 With ESP-Hosted the ESP is a Wi-Fi network interface: Ethernet frames go over SPI and
 [lwIP](https://savannah.nongnu.org/projects/lwip/) runs on the host. With ESP-AT the ESP keeps the
@@ -88,6 +90,9 @@ the first version, which had its own copy of the protocol code; since then they 
 library in `src/` through the RP2350 port; re-tested on 2026-12-16 with the C3 (both examples, quick
 bench: all transfers OK, 0 SPI errors). The S3 hasn't been tried with the RP2354.
 
+RP2350 (`sl_mcu_rp2350_hosted`, `sl_mcu_rp2350_at`): the same code for the Streamline MCU RP2350 blade,
+tested on 2026-12-16 with the C3 (RISC-V builds, quick bench: all transfers OK, 0 SPI errors).
+
 Known issue: the YD-ESP32-C3 only runs Wi-Fi with a USB cable on one of its ports. Powered from 3.3 V
 on the backplane alone, it boots and completes the host handshake, but its brownout supervisor resets
 it as soon as the radio starts (`rst:0xf (BROWNOUT_RST)` at `phy_init`), even with the brownout
@@ -122,6 +127,8 @@ examples/sl_mcu_stm32f407_hosted  STM32CubeIDE project, STM32F407 host (ESP-Host
 examples/sl_mcu_stm32f407_at      STM32CubeIDE project, STM32F407 host (ESP-AT over SPI, TCP/IP on the ESP)
 examples/sl_mcu_rp2354_hosted     Pico SDK project, RP2354 host (ESP-Hosted, lwIP from the Pico SDK)
 examples/sl_mcu_rp2354_at         Pico SDK project, RP2354 host (ESP-AT over SPI, TCP/IP on the ESP)
+examples/sl_mcu_rp2350_hosted     the same as sl_mcu_rp2354_hosted for the RP2350 blade
+examples/sl_mcu_rp2350_at         the same as sl_mcu_rp2354_at for the RP2350 blade
 bench/                            PC-side benchmark scripts and raw results (docs/benchmark.md)
 ```
 
@@ -692,12 +699,13 @@ page uses at most two (the page and `favicon.ico`, which gets a 404).
 NIST asks clients to query no more than once every 4 seconds; every 10 minutes is well inside that.
 The time on the page is to the second (the daytime format has no fractions).
 
-## RP2354 host
+## RP2354 and RP2350 hosts
 
 `examples/sl_mcu_rp2354_hosted` (ESP-Hosted) and `examples/sl_mcu_rp2354_at` (ESP-AT) are Pico SDK
-2.3.1 projects (CMake, built for the Hazard3 RISC-V cores) for the Streamline MCU RP2354 blade (or the
-RP2350 blade, see below), laid out like the rpfun examples:
-board header in `boards/include/sl_mcu_rp2354.h`, a 1 ms `systick` from an SDK repeating timer, the
+2.3.1 projects (CMake, built for the Hazard3 RISC-V cores) for the Streamline MCU RP2354 blade;
+`sl_mcu_rp2350_hosted` and `sl_mcu_rp2350_at` are the same for the Streamline MCU RP2350 blade (RP2350B
+with external 16 MB flash, same pins). They are laid out like the rpfun examples:
+the board header in `boards/include/` (`sl_mcu_rp2354.h` or `sl_mcu_rp2350.h`), a 1 ms `systick` from an SDK repeating timer, the
 console on UART0 (GPIO0/1) at 921600 baud. Each README has the details and the measurements.
 
 ### Building
@@ -712,9 +720,9 @@ project folder.
 cd examples/sl_mcu_rp2354_hosted && cmake -S . -B build -G Ninja && cmake --build build
 ```
 
-Two boards are supported, with the same pins: `sl_mcu_rp2354` (Streamline MCU RP2354, the default) and
-`sl_mcu_rp2350` (Streamline MCU RP2350: RP2350B with external 16 MB flash). Pick the second with
-`-DPICO_BOARD=sl_mcu_rp2350` (into a build folder of its own, e.g. `build_rp2350`).
+The RP2350 projects build the same way (`examples/sl_mcu_rp2350_hosted`, `examples/sl_mcu_rp2350_at`).
+The board also sets the name on the console and status page and the DHCP hostname prefix
+(`rp2354-` or `rp2350-`).
 
 With the Pico VS Code extension installed (`~/.pico-sdk`), its `pico-vscode.cmake` picks the SDK,
 toolchain and picotool; otherwise set `PICO_SDK_PATH` and `PICO_TOOLCHAIN_PATH` and put cmake and
@@ -741,7 +749,7 @@ static const wifi_port_rp2350_cfg_t esp_link = {
     .spi = spi1, .baud = 10000000, .cpol = 1, .cpha = 1,      // mode 3 (ESP-AT: 0, 0)
     .pin_sck = 42, .pin_mosi = 43, .pin_miso = 40, .pin_cs = 27,
     .pin_hs = 10, .pin_dr = 11, .pin_en = 45,                 // ESP-AT: .pin_dr = -1
-    .name = "rp2354",
+    .name = BOARD_ID,                                         // "rp2354" or "rp2350"
     .tick = &systick,                                         // the 1 ms tick, as uwTick on the STM32
 };
 

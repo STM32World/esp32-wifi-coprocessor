@@ -67,10 +67,8 @@ export PICO_SDK_PATH=~/.pico-sdk/sdk/2.3.1 PICO_TOOLCHAIN_PATH=~/.pico-sdk/toolc
 cmake -B build -G Ninja -DCMAKE_MAKE_PROGRAM=$HOME/.pico-sdk/ninja/v1.12.1/ninja . && cmake --build build
 ```
 
-The default board is `sl_mcu_rp2354` (Streamline MCU RP2354). For the Streamline MCU RP2350 blade (RP2350B
-with external 16 MB flash, same pins), build with `-DPICO_BOARD=sl_mcu_rp2350`, e.g. into `build_rp2350`.
-Both board headers are in `boards/include/`. The board also sets the name on the console and status page
-and the DHCP hostname prefix (`rp2354-` or `rp2350-`).
+The board header is `boards/include/sl_mcu_rp2354.h`. The same example for the Streamline MCU RP2350
+blade (RP2350B with external flash, same pins) is `../sl_mcu_rp2350_hosted`.
 
 It builds for the RP2350's Hazard3 RISC-V cores (`PICO_PLATFORM rp2350-riscv`, toolchain
 `RISCV_PICO_2_3_1_0`). For the Arm Cortex-M33 cores, set `PICO_PLATFORM rp2350` and an Arm toolchain such
@@ -99,9 +97,8 @@ esptool --chip esp32c3 -p /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_
 
 ## Measured (2026-12-10, `wifi_bench.py --quick`)
 
-RISC-V builds (2026-12-16, C3, quick bench): on the Streamline MCU RP2350 blade 0 SPI errors and all 12
-transfers OK (RP2350 → PC 1 MB 1.16 Mbit/s, PC → RP2350 1 MB 3.34 Mbit/s, boot to IP 3.8 s); on the
-RP2354 three runs with 0 SPI errors, 2 of 36 PC → RP2354 transfers failed (an Arm build in between: 0 of 12).
+RISC-V build (2026-12-16, C3, three quick benches): 0 SPI errors, 2 of 36 PC → RP2354 transfers failed
+(an Arm build in between: 0 of 12).
 
 Measured with the first version of this example, which had its own copy of the protocol code (since
 moved into the shared library unchanged apart from the port layer).

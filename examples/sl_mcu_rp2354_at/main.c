@@ -53,7 +53,7 @@ static const wifi_port_rp2350_cfg_t esp_link = {
     .pin_hs = PIN_ESP_HS,
     .pin_dr = -1,  // ESP-AT has no data ready line
     .pin_en = PIN_ESP_EN,
-    .name = BOARD_ID, // DHCP hostname rp2354-<id> (rp2350-<id> on the RP2350 blade)
+    .name = BOARD_ID, // DHCP hostname rp2354-<id>
     .tick = &systick, // the library's milliseconds
 };
 
