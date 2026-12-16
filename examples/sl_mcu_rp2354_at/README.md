@@ -92,6 +92,10 @@ esptool --chip esp32c3 -p /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_
 
 ## Measured (2026-12-10, `wifi_bench.py --quick`)
 
+RISC-V build on the Streamline MCU RP2350 blade (2026-12-16, C3, two quick benches): link and NIST time
+first try, all 24 transfers OK, 0 SPI errors, RP2350 → PC 1 MB 0.41-0.46 Mbit/s, PC → RP2350 1 MB
+1.92-2.07 Mbit/s, boot to IP 3.5 s.
+
 Measured with the first version of this example, which had its own copy of the protocol code (since
 moved into the shared library unchanged apart from the port layer).
 Re-tested on 2026-12-16 on the shared library (ESP32-C3, quick bench, two runs): all transfers OK, 0 SPI
