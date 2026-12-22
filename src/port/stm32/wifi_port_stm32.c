@@ -1,6 +1,13 @@
-/*
- * wifi_port_stm32.c - the STM32 HAL port of the Wi-Fi host library
- * (see wifi_port.h for the interface, wifi_port_stm32.h for what it needs).
+/**
+ * @file wifi_port_stm32.c
+ * @brief STM32 HAL port of the Wi-Fi host library
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
+ *
+ * See wifi_port.h for the interface and wifi_port_stm32.h for what it needs.
  *
  * The DMA streams (DMA2 stream 0 = SPI1_RX, stream 3 = SPI1_TX, channel 3)
  * are set up here rather than in CubeMX, so regenerating the project can't

@@ -1,5 +1,11 @@
-/*
- * wifi_at.c - Wi-Fi station and TCP links through ESP-AT (no RTOS).
+/**
+ * @file wifi_at.c
+ * @brief Wi-Fi station and TCP links through ESP-AT (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Bring-up is a state machine, one AT command at a time: wifi_at_poll()
  * sends the command for the current state, on_step_done() moves on:

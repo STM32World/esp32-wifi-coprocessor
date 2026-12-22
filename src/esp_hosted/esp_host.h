@@ -1,5 +1,11 @@
-/*
- * esp_host.h - ESP-Hosted host protocol layer (no RTOS).
+/**
+ * @file esp_host.h
+ * @brief ESP-Hosted host protocol layer (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Sits on top of esp_spi: handles the coprocessor init event and the
  * host capability reply, and routes frames to the RPC and network layers.

@@ -1,5 +1,11 @@
-/*
- * http_server.h - minimal HTTP/1.0 status page server over ESP-AT (no RTOS).
+/**
+ * @file http_server.h
+ * @brief Minimal HTTP/1.0 status page server over ESP-AT (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Runs on wifi_at's TCP server (port HTTP_SERVER_PORT). Event driven: the
  * link handler collects each request as its data arrives; once the headers

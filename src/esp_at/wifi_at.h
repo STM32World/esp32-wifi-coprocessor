@@ -1,5 +1,11 @@
-/*
- * wifi_at.h - Wi-Fi station and TCP links through ESP-AT (no RTOS).
+/**
+ * @file wifi_at.h
+ * @brief Wi-Fi station and TCP links through ESP-AT (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * The TCP/IP stack runs on the ESP. wifi_at joins the network with AT
  * commands, runs one TCP server (ESP-AT allows only one) and opens client

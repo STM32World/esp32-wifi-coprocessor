@@ -1,6 +1,11 @@
-/*
- * wifi_port_rp2350.h - the Pico SDK port of the Wi-Fi host library
- * (RP2350, also fine for the RP2040).
+/**
+ * @file wifi_port_rp2350.h
+ * @brief pico-sdk port of the Wi-Fi host library (RP2350, also fine for the RP2040)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * The application fills in a wifi_port_rp2350_cfg_t (SPI instance, clock,
  * mode, pins) and calls wifi_port_rp2350_init() before the library's init.

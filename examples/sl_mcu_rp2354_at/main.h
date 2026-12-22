@@ -5,6 +5,7 @@
  * @date 2026
  *
  * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Streamline MCU RP2354 blade. The ESP32-C3 sits on the same backplane
  * signals the STM32F407 blade uses (F407 pin names in brackets):

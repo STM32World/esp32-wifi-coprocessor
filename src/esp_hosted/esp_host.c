@@ -1,5 +1,11 @@
-/*
- * esp_host.c - ESP-Hosted host protocol layer (no RTOS).
+/**
+ * @file esp_host.c
+ * @brief ESP-Hosted host protocol layer (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Init sequence (esp_hosted v3, MCU host):
  *  1. The coprocessor sends a PRIV frame (if_type 5, pkt_type 0x33 = event)

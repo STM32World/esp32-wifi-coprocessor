@@ -1,5 +1,11 @@
-/*
- * daytime.c - UTC time from NIST's daytime service over lwIP (no RTOS).
+/**
+ * @file daytime.c
+ * @brief UTC time from NIST's daytime service over lwIP (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Every DAYTIME_PERIOD_MS: look up time.nist.gov (lwIP DNS, servers from
  * DHCP), connect to port 13, collect the one line the server sends and

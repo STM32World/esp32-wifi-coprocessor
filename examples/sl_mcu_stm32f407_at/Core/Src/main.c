@@ -1,19 +1,26 @@
 /* USER CODE BEGIN Header */
 /**
- ******************************************************************************
- * @file           : main.c
- * @brief          : Main program body
- ******************************************************************************
- * @attention
+ * @file main.c
+ * @brief STM32F407 host for an ESP32 running ESP-AT over SPI
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
  *
  * Copyright (c) 2026 STM32World <lth@stm32world.com>
- * All rights reserved.
+ * MIT License, see the LICENSE file in the root of the repository.
  *
- * This software is licensed under terms that can be found in the LICENSE file
- * in the root directory of this software component.
- * If no LICENSE file comes with this software, it is provided AS-IS.
+ * Streamline MCU STM32F407 blade (STM32F407VETx, 16 MHz HSE, 168 MHz core).
+ * The ESP32 (C3 or S3) runs ESP-AT, so the TCP/IP stack lives on the ESP; the
+ * F407 talks AT commands to it over SPI1 (ESP-AT's slave HD protocol, mode 0,
+ * 10.5 MHz) with a handshake line. No RTOS: a HAL superloop on the 1 ms
+ * SysTick, with the SPI transfers running from EXTI and DMA interrupts.
  *
- ******************************************************************************
+ * The host library (esplib -> ../../src: esp_at/, common/, port/stm32/) does
+ * the protocol work; this file sets up the clocks and peripherals (CubeMX),
+ * starts the services and polls them from the main loop.
+ *
+ * Services: Wi-Fi station on SSID WIFI_SSID (wifi_secrets.h), an HTTP status
+ * page on port 80 (plus the /bench endpoints), the time from time.nist.gov:13
+ * every 10 minutes, and the 1 s Tick line on USART1 (921600 baud, ST-Link VCP).
  */
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/

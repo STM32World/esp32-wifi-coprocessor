@@ -1,6 +1,13 @@
-/*
- * wifi_port_rp2350.c - the Pico SDK port of the Wi-Fi host library
- * (see wifi_port.h for the interface, wifi_port_rp2350.h for the set-up).
+/**
+ * @file wifi_port_rp2350.c
+ * @brief pico-sdk port of the Wi-Fi host library
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
+ *
+ * See wifi_port.h for the interface and wifi_port_rp2350.h for the set-up.
  *
  * SPI: the PL022 with two DMA channels, TX paced by the SPI TX DREQ and RX
  * by the RX DREQ. The RX channel finishing means the last byte has been

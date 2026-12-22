@@ -1,5 +1,11 @@
-/*
- * daytime.h - UTC time from NIST's daytime service (RFC 867, TCP port 13).
+/**
+ * @file daytime.h
+ * @brief UTC time from NIST's daytime service (RFC 867, TCP port 13)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Every DAYTIME_PERIOD_MS the client connects to time.nist.gov:13, which
  * sends one line and hangs up:

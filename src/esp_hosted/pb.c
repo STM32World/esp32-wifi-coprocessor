@@ -1,5 +1,11 @@
-/*
- * pb.c - minimal protobuf encoder/decoder (no malloc).
+/**
+ * @file pb.c
+ * @brief Minimal protobuf encoder/decoder (no malloc)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Protobuf wire format in brief: a message is a list of fields, each a key
  * (field number << 3 | wire type, as a varint) followed by the value:

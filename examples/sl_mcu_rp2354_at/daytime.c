@@ -1,5 +1,11 @@
-/*
- * daytime.c - UTC time from NIST's daytime service over ESP-AT (no RTOS).
+/**
+ * @file daytime.c
+ * @brief UTC time from NIST's daytime service over ESP-AT (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Every DAYTIME_PERIOD_MS: wifi_at_connect() opens a TCP link to
  * time.nist.gov:13 (ESP-AT resolves the name), the server sends its one

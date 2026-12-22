@@ -1,5 +1,11 @@
-/*
- * bench.h - boot timing and benchmark helpers, shared by both host stacks.
+/**
+ * @file bench.h
+ * @brief Boot timing and benchmark helpers, shared by both host stacks
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * The benchmark runs over the HTTP server (ESP-AT allows only one TCP
  * server, so both examples use port 80 for it):

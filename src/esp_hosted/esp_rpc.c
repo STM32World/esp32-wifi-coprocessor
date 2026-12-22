@@ -1,5 +1,11 @@
-/*
- * esp_rpc.c - ESP-Hosted RPC (control path), host side (no RTOS).
+/**
+ * @file esp_rpc.c
+ * @brief ESP-Hosted RPC (control path), host side (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Requests: esp_rpc_request() wraps the encoded request message in the Rpc
  * envelope (msg_type, msg_id, uid, body) and the two serial TLVs, and keeps

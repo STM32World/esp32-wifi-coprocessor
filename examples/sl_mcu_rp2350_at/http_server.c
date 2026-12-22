@@ -1,5 +1,11 @@
-/*
- * http_server.c - minimal HTTP/1.0 status page server over ESP-AT (no RTOS).
+/**
+ * @file http_server.c
+ * @brief Minimal HTTP/1.0 status page server over ESP-AT (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * One connection's life (per ESP-AT link):
  *   on_connect   CONNECT event: start collecting the request

@@ -1,5 +1,11 @@
-/*
- * wifi_sta.c - Wi-Fi station control over ESP-Hosted RPC (no RTOS).
+/**
+ * @file wifi_sta.c
+ * @brief Wi-Fi station control over ESP-Hosted RPC (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * The coprocessor initialises its Wi-Fi driver itself at boot, so the host
  * only sets the mode, starts Wi-Fi, scans and connects. Message and field

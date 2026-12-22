@@ -1,5 +1,11 @@
-/*
- * wifi_sta.h - Wi-Fi station control over ESP-Hosted RPC (no RTOS).
+/**
+ * @file wifi_sta.h
+ * @brief Wi-Fi station control over ESP-Hosted RPC (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Brings the coprocessor's Wi-Fi up as a station and keeps it connected,
  * one RPC request at a time (see wifi_sta.c for the sequence).

@@ -1,5 +1,11 @@
-/*
- * esp_spi.h - ESP-Hosted SPI full duplex transport, host side (no RTOS).
+/**
+ * @file esp_spi.h
+ * @brief ESP-Hosted SPI full duplex transport, host side (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Talks to an ESP32 running the ESP-Hosted coprocessor firmware over SPI
  * mode 3 with handshake and data ready lines. The transfers run from

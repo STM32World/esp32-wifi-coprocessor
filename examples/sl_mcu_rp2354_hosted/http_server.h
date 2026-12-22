@@ -1,5 +1,11 @@
-/*
- * http_server.h - minimal HTTP/1.0 status page server on lwIP (no RTOS).
+/**
+ * @file http_server.h
+ * @brief Minimal HTTP/1.0 status page server on lwIP (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Uses lwIP's raw TCP API, so it is event driven: lwIP calls back on a new
  * connection, on received data, when sent data is acknowledged and on

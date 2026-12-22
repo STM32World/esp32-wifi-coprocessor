@@ -1,5 +1,11 @@
-/*
- * lwipopts.h - lwIP configuration for the RP2354 host (no RTOS, NO_SYS=1).
+/**
+ * @file lwipopts.h
+ * @brief lwIP configuration for the RP2354 host (no RTOS, NO_SYS=1)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Everything runs from the main loop: received frames are fed to lwIP from
  * wifi_netif_poll() and sys_check_timeouts() drives the timers.

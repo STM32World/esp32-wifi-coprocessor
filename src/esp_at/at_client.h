@@ -1,5 +1,11 @@
-/*
- * at_client.h - AT command layer over at_spi (no RTOS).
+/**
+ * @file at_client.h
+ * @brief AT command layer over at_spi (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * One command at a time, non-blocking: at_client_command() queues it and the
  * done callback reports OK / ERROR / timeout. Lines that belong to the

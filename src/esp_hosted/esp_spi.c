@@ -1,6 +1,11 @@
-/*
- * esp_spi.c - ESP-Hosted SPI full duplex transport, host side, interrupt
- * driven (no RTOS).
+/**
+ * @file esp_spi.c
+ * @brief ESP-Hosted SPI full duplex transport, host side, interrupt driven (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Protocol (matches the esp_hosted coprocessor, SPI full duplex):
  *  - SPI mode 3, fixed size transactions of ESP_SPI_BUF_SIZE bytes.

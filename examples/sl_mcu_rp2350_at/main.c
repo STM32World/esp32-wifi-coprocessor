@@ -5,6 +5,7 @@
  * @date 2026
  *
  * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Port of the sl_mcu_stm32f407_at example to the Streamline MCU RP2350 blade.
  * The ESP32-C3 runs ESP-AT (TCP/IP on the ESP); the RP2350 talks AT commands

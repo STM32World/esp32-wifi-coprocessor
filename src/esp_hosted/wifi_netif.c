@@ -1,5 +1,11 @@
-/*
- * wifi_netif.c - lwIP network interface on the ESP-Hosted STA data path (no RTOS).
+/**
+ * @file wifi_netif.c
+ * @brief lwIP network interface on the ESP-Hosted STA data path (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Frames on the STA interface (if_type 1) are plain Ethernet frames. Received
  * frames are copied into pbufs and queued; lwIP only sees them from

@@ -5,6 +5,7 @@
  * @date 2026
  *
  * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Port of the sl_mcu_stm32f407_hosted example to the Streamline MCU RP2350
  * blade. The ESP32-C3 runs the ESP-Hosted v3 coprocessor firmware: Wi-Fi

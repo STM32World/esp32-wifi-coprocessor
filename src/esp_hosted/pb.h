@@ -1,5 +1,11 @@
-/*
- * pb.h - minimal protobuf encoder/decoder (no malloc).
+/**
+ * @file pb.h
+ * @brief Minimal protobuf encoder/decoder (no malloc)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Just enough of the protobuf wire format for the esp_hosted RPC messages:
  * varints (int32, uint32, bool, enum) and length delimited fields (bytes,

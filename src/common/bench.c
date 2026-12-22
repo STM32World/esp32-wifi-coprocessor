@@ -1,5 +1,18 @@
-/*
- * bench.c - boot timing and benchmark helpers, shared by both host stacks.
+/**
+ * @file bench.c
+ * @brief Boot timing and benchmark helpers, shared by both host stacks
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
+ *
+ * bench_mark() records the first time each boot event happens (in
+ * wifi_port_millis(), 0 meaning not yet), for the /bench/stats timing lines.
+ * bench_fill() and bench_check() produce and verify the printable test
+ * pattern for /bench/tx and /bench/rx, indexed by the byte offset in the
+ * whole transfer so a body can be handled in chunks of any size. See
+ * bench.h for the endpoints.
  */
 
 #include <stdlib.h>

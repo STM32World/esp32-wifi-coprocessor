@@ -1,5 +1,11 @@
-/*
- * at_client.c - AT command layer over at_spi (no RTOS).
+/**
+ * @file at_client.c
+ * @brief AT command layer over at_spi (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * ESP-AT sends lines ending in "\r\n". Two things are not lines:
  *  - "+IPD,<link>,<len>:" is followed by <len> raw bytes (socket data).

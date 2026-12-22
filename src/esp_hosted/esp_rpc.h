@@ -1,5 +1,11 @@
-/*
- * esp_rpc.h - ESP-Hosted RPC (control path), host side (no RTOS).
+/**
+ * @file esp_rpc.h
+ * @brief ESP-Hosted RPC (control path), host side (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * RPC messages travel on the serial interface (if_type 3) as two TLVs:
  *   [0x01][len16 LE]["RPCRsp" or "RPCEvt"]   endpoint name

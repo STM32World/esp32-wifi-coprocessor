@@ -1,5 +1,11 @@
-/*
- * at_spi.h - ESP-AT over SPI, host side transport (no RTOS).
+/**
+ * @file at_spi.h
+ * @brief ESP-AT over SPI, host side transport (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * ESP-AT's SPI interface is the ESP "slave HD" (half duplex) protocol:
  * every transaction is an 8 bit command, an 8 bit address and 8 dummy bits,

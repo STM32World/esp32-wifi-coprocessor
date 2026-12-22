@@ -1,5 +1,11 @@
-/*
- * wifi_port.h - what the Wi-Fi host library needs from the platform.
+/**
+ * @file wifi_port.h
+ * @brief What the Wi-Fi host library needs from the platform
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * The library (esp_hosted/ and esp_at/) is plain C11 with no MCU headers,
  * no RTOS and no dynamic memory. Everything chip specific is behind the

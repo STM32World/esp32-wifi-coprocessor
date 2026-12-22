@@ -1,5 +1,15 @@
-/*
- * arch/cc.h - lwIP compiler/platform glue for STM32 + newlib.
+/**
+ * @file cc.h
+ * @brief lwIP compiler/platform glue for the STM32 host (newlib, no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
+ *
+ * lwIP includes this through its arch.h: little endian byte order, debug
+ * output and asserts through printf (USART1), and LWIP_RAND() from
+ * lwip_rand() in wifi_netif.c. The RP examples use the pico-sdk's own cc.h.
  */
 
 #ifndef ARCH_CC_H_

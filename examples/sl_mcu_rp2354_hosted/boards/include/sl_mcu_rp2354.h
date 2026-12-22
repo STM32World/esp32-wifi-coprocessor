@@ -1,3 +1,19 @@
+/**
+ * @file sl_mcu_rp2354.h
+ * @brief pico-sdk board definition for the Streamline MCU RP2354 blade
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
+ *
+ * RP2354B, 2 MB flash in the package. Selected with
+ * set(PICO_BOARD sl_mcu_rp2354) in CMakeLists.txt, which points
+ * PICO_BOARD_HEADER_DIRS at boards/include. Sets the chip variant, flash
+ * size, the LED and the default UART and I2C pins; each value can still be
+ * overridden from the build.
+ */
+
 #ifndef _BOARDS_SL_MCU_RP2354_H
 #define _BOARDS_SL_MCU_RP2354_H
 

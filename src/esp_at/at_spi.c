@@ -1,5 +1,11 @@
-/*
- * at_spi.c - ESP-AT over SPI, host side transport, interrupt driven (no RTOS).
+/**
+ * @file at_spi.c
+ * @brief ESP-AT over SPI, host side transport, interrupt driven (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Follows esp_at/examples/at_spi_master (the reference SPI AT master):
  *  - SPI mode 0, half duplex. Every transaction: [cmd][addr][dummy][data...].

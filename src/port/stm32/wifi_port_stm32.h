@@ -1,5 +1,11 @@
-/*
- * wifi_port_stm32.h - the STM32 HAL port of the Wi-Fi host library.
+/**
+ * @file wifi_port_stm32.h
+ * @brief STM32 HAL port of the Wi-Fi host library
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * Needs from the CubeMX project (main.h):
  *   SPI1_CS, SPI1_HS, SPI1_DR, SPI1_RST pin defines (GPIO_Port and _Pin),

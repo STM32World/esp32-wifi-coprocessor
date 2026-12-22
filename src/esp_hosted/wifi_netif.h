@@ -1,5 +1,11 @@
-/*
- * wifi_netif.h - lwIP network interface on the ESP-Hosted STA data path (no RTOS).
+/**
+ * @file wifi_netif.h
+ * @brief lwIP network interface on the ESP-Hosted STA data path (no RTOS)
+ * @author STM32World <lth@stm32world.com>
+ * @date 2026
+ *
+ * Copyright (c) 2026 STM32World <lth@stm32world.com>
+ * MIT License, see the LICENSE file in the root of the repository.
  *
  * The coprocessor passes Ethernet frames between its Wi-Fi station and the
  * host; this module makes that an lwIP netif with DHCP.
